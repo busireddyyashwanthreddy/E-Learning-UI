@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>LearnHub - E-Learning Platform</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header>
+      <nav>
+        <div class="logo">LearnHub</div>
+        <ul class="nav-links">
+          <li><a onclick="showPage('home')">Home</a></li>
+          <li><a onclick="showPage('courses')">Courses</a></li>
+          <li><a onclick="showPage('dashboard')">Dashboard</a></li>
+        </ul>
+        <div class="user-profile">
+          <div class="profile-pic">👩‍💻</div>
+        </div>
+      </nav>
+    </header>
+
+    <div class="container">
+      <!-- Home Page -->
+      <div id="home" class="page active">
+        <div class="hero">
+          <h1>Learn Without Limits</h1>
+          <p>Explore thousands of courses and enhance your skills today</p>
+          <div class="search-bar">
+            <input
+              type="text"
+              placeholder="Search for courses..."
+              id="searchInput"
+            />
+            <button class="btn" onclick="searchCourses()">Search</button>
+          </div>
+        </div>
+
+        <h2 style="color: white; margin: 2rem 0">Featured Courses</h2>
+        <div class="courses-grid" id="featuredCourses"></div>
+      </div>
+
+      <!-- Courses Page -->
+      <div id="courses" class="page">
+        <h2 style="color: white; margin: 2rem 0">All Courses</h2>
+        <div class="courses-grid" id="allCourses"></div>
+      </div>
+
+      <!-- Course Detail Page -->
+      <div id="courseDetail" class="page">
+        <div class="course-detail">
+          <div class="video-player">
+            <div class="video-placeholder" onclick="playVideo()">▶</div>
+          </div>
+          <div class="course-content">
+            <div class="content-main">
+              <h2 id="detailTitle">Course Title</h2>
+              <p class="course-instructor" id="detailInstructor">
+                Instructor Name
+              </p>
+              <p id="detailDescription">Course description goes here...</p>
+
+              <div class="curriculum">
+                <h3>Course Curriculum</h3>
+                <div id="curriculumList"></div>
+              </div>
+            </div>
+            <div class="sidebar">
+              <h3>Course Stats</h3>
+              <div class="stat-item">
+                <span>Duration</span>
+                <strong id="detailDuration">10 hours</strong>
+              </div>
+              <div class="stat-item">
+                <span>Lessons</span>
+                <strong id="detailLessons">25</strong>
+              </div>
+              <div class="stat-item">
+                <span>Students</span>
+                <strong id="detailStudents">1,234</strong>
+              </div>
+              <button
+                class="btn"
+                style="width: 100%; margin-top: 1rem"
+                onclick="enrollCourse()"
+              >
+                Enroll Now
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Dashboard Page -->
+      <div id="dashboard" class="page">
+        <h2 style="color: white; margin: 2rem 0">My Dashboard</h2>
+
+        <div class="dashboard-grid">
+          <div class="stat-card">
+            <h3>Courses Enrolled</h3>
+            <div class="value">8</div>
+          </div>
+          <div class="stat-card">
+            <h3>Courses Completed</h3>
+            <div class="value">3</div>
+          </div>
+          <div class="stat-card">
+            <h3>Certificates Earned</h3>
+            <div class="value">2</div>
+          </div>
+          <div class="stat-card">
+            <h3>Hours Learned</h3>
+            <div class="value">45</div>
+          </div>
+        </div>
+
+        <div class="progress-section">
+          <h2>Course Progress</h2>
+          <div id="progressList"></div>
+        </div>
+      </div>
+    </div>
+    <footer>
+      <p>&copy; 2025 Yashwanth and Nihari All rights Reserved</p>
+    </footer>
+    <script src="script.js"></script>
+  </body>
+</html>
